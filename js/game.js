@@ -26,3 +26,8 @@ $('.hpbar').innerHTML=hp(G.h);$('.combo').textContent=G.c>=2?'Kombo x'+G.c:'';
 const last=G.k+1>=G.t.length||G.h<=0;
 $('#fb').innerHTML=`<div class="fb"><b>${ok?'Saktë!':'Jo ende. Përgjigja e saktë: '+esc(q.o[0])}</b><br>${esc(q.e)}</div><button class="btn" data-a="gnext">${last?'Vazhdo':'Pyetja tjetër'}</button>`}
 function gNext(){const u=me(),g=gU(u);if(G.h>0&&G.k+1<G.t.length){G.k++;G.d=0;render();return}
+if(G.h>0){g.st[G.i]=Math.max(g.st[G.i]||0,G.h);g.xp+=G.x+20;sWin();save();window.HOOK&&HOOK('user',u)}
+S.p='lend';render()}
+function pLEnd(){const w=G.h>0;
+return `<h1>${w?'Niveli u kalua':'Mbetën pa jetë'}</h1>${w?`<div>${stars(G.h)}</div><p>Fitove ${G.x+20} XP, përfshirë 20 bonus për nivelin.</p>`:'<p>Lexo shpjegimet dhe provo sërish. Ti mund ta bësh!</p>'}<button class="btn" data-a="gstart" data-v="${G.i}">Luaj sërish</button> <button class="btn sec" data-a="go" data-v="game">Harta</button>`}
+const tabs=u=>`<nav class="tabs">${[[u.role==='t'?'th':'sh','Klasa'],['game','Loja'],['calc','Llogarit']].map(([p,l])=>`<button data-a="go" data-v="${p}" class="${(p===S.p||(p!=='game'&&p!=='calc'&&!['game','calc'].includes(S.p)))?'on':''}">${l}</button>`).join('')}</nav>`;
