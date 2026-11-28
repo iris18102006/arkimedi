@@ -10,3 +10,15 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid;
       allow read: if request.auth != null && (request.auth.uid == uid
         || (prof().role == 't' && prof().code == resource.data.code));
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.code == resource.data.code;
+    }
+
+    match /classes/{code} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.teacher == request.auth.uid;
+
+      match /quizzes/{id} {
+        allow read: if request.auth != null && prof().code == code;
+        allow write: if request.auth != null && prof().role == 't' && prof().code == code;
