@@ -12,3 +12,11 @@ quizet e mësuesit, statistikat për klasën dhe një llogaritës.
 python3 -m http.server 8000
 ```
 Hape `http://localhost:8000`.
+
+## Lidhja me Firebase
+1. Krijo një projekt në Firebase dhe aktivizo Authentication (Email/Password) dhe Firestore.
+2. Ngjit përmbajtjen e `firestore.rules` te Firestore > Rules.
+3. Ngjit konfigurimin e web app te `js/firebase-config.js`.
+
+## Teknologjitë
+HTML, CSS, JavaScript i thjeshtë, Firebase (Auth + Firestore), GitHub Pages.
