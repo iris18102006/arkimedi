@@ -18,3 +18,7 @@ return `<div class="card lvl ${open?'':'lock'}"><div class="num">${open?i+1:ic('
 function gLevel(i){const boss=i===LV.length,qs=boss?sh(LV.flatMap(l=>l.q)).slice(0,6):LV[i].q;
 G={i,t:qs.map(x=>({q:x[0],o:x[1],e:x[2],ord:sh([0,1,2])})),k:0,h:3,c:0,x:0,d:0};S.p='lvl';render()}
 function pLvl(){const q=G.t[G.k],n=G.t.length;
+return `<div class="row"><div class="hpbar" aria-label="Jetë: ${G.h}">${hp(G.h)}</div><div class="combo">${G.c>=2?'Kombo x'+G.c:''}</div><div class="sc">${G.x} XP</div></div><div class="prog"><i style="width:${G.k/n*100}%"></i></div><p class="mut">${G.i===LV.length?'Shefi i fundit':LV[G.i].n} – pyetja ${G.k+1} nga ${n}</p><h2 class="q">${esc(q.q)}</h2>${q.ord.map(k=>`<button class="opt" data-a="gans" data-v="${k}">${esc(q.o[k])}</button>`).join('')}<div id="fb"></div>`}
+function gAns(k){if(G.d)return;G.d=1;const q=G.t[G.k],ok=k===0;
+if(ok){G.c++;G.x+=10+(G.c>=3?5:0);sOk()}else{G.h--;G.c=0;sNo()}
+document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===0)x.classList.add('good');else if(+x.dataset.v===k)x.classList.add('bad')});
