@@ -18,3 +18,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 label{display:block;font-weight:700;margin-bottom:12px}
 input:not([type=radio]),textarea{display:block;width:100%;font:inherit;margin-top:4px;padding:11px 12px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px}
 input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{font:inherit;font-weight:800;color:var(--onacc);background:var(--acc);border:0;border-radius:12px;padding:12px 20px;cursor:pointer;box-shadow:0 4px 0 var(--accd);transition:transform .1s,box-shadow .1s,filter .2s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accd)}
+.btn.sec{background:none;color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.lnk{font:inherit;font-weight:700;color:var(--tx);background:none;border:0;padding:8px 0;cursor:pointer}
+.msg{color:var(--no);font-weight:700;min-height:1.4em;margin:0 0 8px}
