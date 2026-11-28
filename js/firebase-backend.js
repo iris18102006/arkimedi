@@ -29,3 +29,13 @@
     return true;
   }
 
+  async function init() {
+    const [a, au, fs] = await Promise.all([
+      import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
+    const app = a.initializeApp(window.FIREBASE_CONFIG);
+    A = au.getAuth(app); db = fs.getFirestore(app); M = { ...au, ...fs };
+    au.onAuthStateChanged(A, async u => {
+      if (busy) return;
+      if (!u) { D.me = null; S.p = 'auth'; render(); return; }
+      try { await enter(u.uid); } catch (e) { console.error(e); }
+      render();
