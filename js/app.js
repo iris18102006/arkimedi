@@ -17,3 +17,10 @@ else if(a==='addq')$('#ql').insertAdjacentHTML('beforeend',blk());
 else if(a==='delq'){if(document.querySelectorAll('.qb').length>1)b.closest('.qb').remove()}
 else if(a==='stats'){S.q=v;S.p='st';render()}
 else if(a==='del'){if(S.del===v){D.quizzes=D.quizzes.filter(q=>q.id!==v);D.results=D.results.filter(r=>r.q!==v);S.del=null;save();window.HOOK&&HOOK('delquiz',v)}else S.del=v;render()}
+else if(a==='start')start(v);
+else if(a==='saveq'){const t=$('#qt0').value.trim(),qs=[...document.querySelectorAll('.qb')].map(f=>{const c=f.querySelector('input[type=radio]:checked');return{q:f.querySelector('.qt').value.trim(),o:[...f.querySelectorAll('.oo')].map(x=>x.value.trim()),a:+(c?c.value:0)}});
+ if(!t||qs.some(x=>!x.q||x.o.some(y=>!y))){$('#msg').textContent='Shkruaj titullin dhe plotëso çdo pyetje dhe çdo opsion.';return}
+ const nq={id:'q'+Date.now().toString(36),code:u.code,t,qs};D.quizzes.push(nq);save();window.HOOK&&HOOK('quiz',nq);S.p='th';render()}
+else if(a==='ans'){if(Z.d)return;Z.d=1;const q=Z.t[Z.i],k=+v,ok=k===q.a;
+ if(ok){Z.s++;sOk()}else{Z.w.push(q.i);sNo()}
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===q.a)x.classList.add('good');else if(+x.dataset.v===k)x.classList.add('bad')});
