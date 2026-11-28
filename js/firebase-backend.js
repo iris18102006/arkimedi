@@ -60,3 +60,14 @@
         const c = await M.createUserWithEmailAndPassword(A, mail(role, fn, ln), pw), uid = c.user.uid;
         if (role === 't') code = Array.from({ length: 6 }, () => CH[Math.floor(Math.random() * CH.length)]).join('');
         await setDoc(doc(db, 'users', uid), { role, fn, ln, code, g: { xp: 0, st: {} } });
+        if (role === 't') await setDoc(doc(db, 'classes', code), { teacher: uid });
+        await enter(uid);
+      }
+    } catch (e) {
+      console.error(e);
+      const c = e.code || '';
+      m.textContent = c.includes('email-already') ? 'Ky emër ekziston tashmë. Hyr, ose shto një numër pas mbiemrit.'
+        : c.includes('weak') ? 'Fjalëkalimi është shumë i dobët.'
+        : rg ? 'Diçka shkoi keq. Provo sërish.' : 'Emri ose fjalëkalimi nuk është i saktë.';
+      busy = false; return;
+    }
