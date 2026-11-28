@@ -14,3 +14,7 @@ const stars=n=>[0,1,2].map(k=>`<span class="stx ${k<n?'on':''}">${ic('star')}</s
 function pGame(u){const g=gU(u),done=LV.every((_,i)=>g.st[i]);
 return `<h1>Udhëtimi i matematikanëve</h1><div class="card row"><div><b>Niveli ${Math.floor(g.xp/100)+1}</b><div class="mut">${g.xp} XP</div></div><div class="sc">${Object.values(g.st).reduce((a,b)=>a+b,0)} yje</div></div><div class="prog"><i style="width:${g.xp%100}%"></i></div>`+
 [...LV,{n:'Shefi i fundit',s:'Pyetje nga të gjithë matematikanët'}].map((l,i)=>{const open=i===0||(i===LV.length?done:g.st[i-1]);
+return `<div class="card lvl ${open?'':'lock'}"><div class="num">${open?i+1:ic('lock')}</div><div class="lt"><b>${l.n}</b><div class="mut">${l.s}</div>${stars(g.st[i]||0)}</div>${open?`<button class="btn" data-a="gstart" data-v="${i}">${ic('play')}Luaj</button>`:''}</div>`}).join('')}
+function gLevel(i){const boss=i===LV.length,qs=boss?sh(LV.flatMap(l=>l.q)).slice(0,6):LV[i].q;
+G={i,t:qs.map(x=>({q:x[0],o:x[1],e:x[2],ord:sh([0,1,2])})),k:0,h:3,c:0,x:0,d:0};S.p='lvl';render()}
+function pLvl(){const q=G.t[G.k],n=G.t.length;
