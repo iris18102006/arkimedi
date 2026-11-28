@@ -11,3 +11,9 @@ else if(a==='theme'){D.th=document.documentElement.dataset.theme==='dark'?'light
 else if(a==='out'){D.me=null;save();window.HOOK&&HOOK('logout');S={p:'auth',role:'s',mode:'in'};render()}
 else if(a==='role'){S.role=v;render()}
 else if(a==='mode'){S.mode=S.mode==='in'?'up':'in';render()}
+else if(a==='go'){S.p=v;render()}
+else if(a==='newq'){S.p='newq';render()}
+else if(a==='addq')$('#ql').insertAdjacentHTML('beforeend',blk());
+else if(a==='delq'){if(document.querySelectorAll('.qb').length>1)b.closest('.qb').remove()}
+else if(a==='stats'){S.q=v;S.p='st';render()}
+else if(a==='del'){if(S.del===v){D.quizzes=D.quizzes.filter(q=>q.id!==v);D.results=D.results.filter(r=>r.q!==v);S.del=null;save();window.HOOK&&HOOK('delquiz',v)}else S.del=v;render()}
