@@ -39,3 +39,14 @@
       if (!u) { D.me = null; S.p = 'auth'; render(); return; }
       try { await enter(u.uid); } catch (e) { console.error(e); }
       render();
+    });
+  }
+
+  window.remoteAuth = async function () {
+    const fn = $('#fn').value.trim(), ln = $('#ln').value.trim(), pw = $('#pw').value;
+    const m = $('#msg'), rg = S.mode === 'up', role = S.role;
+    if (!fn || !ln || pw.length < 6) { m.textContent = 'Plotëso emrin, mbiemrin dhe një fjalëkalim me të paktën 6 karaktere.'; return; }
+    const { doc, getDoc, setDoc } = M; busy = true;
+    try {
+      if (!rg) {
+        const c = await M.signInWithEmailAndPassword(A, mail(role, fn, ln), pw);
