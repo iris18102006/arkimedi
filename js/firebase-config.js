@@ -5,3 +5,10 @@ window.FIREBASE_CONFIG = null;
 window.FIREBASE_CONFIG = {
   apiKey: "...",
   authDomain: "emri-yt.firebaseapp.com",
+  projectId: "emri-yt",
+  storageBucket: "emri-yt.appspot.com",
+  messagingSenderId: "...",
+  appId: "..."
+};
+*/
+window.API_REMOTE = !!window.FIREBASE_CONFIG;
