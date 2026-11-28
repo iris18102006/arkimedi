@@ -4,3 +4,6 @@ return `<h1>Llogaritësi</h1><div class="card disp"><small id="cx">${CE?esc(CE):
 function ev(s){const t=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');let p=0;const pk=()=>t[p];
 function num(){const m=/^\d*\.?\d+/.exec(t.slice(p));if(!m)throw 0;p+=m[0].length;return +m[0]}
 function atom(){if(pk()==='-'){p++;return -atom()}if(pk()==='√'){p++;return Math.sqrt(atom())}if(pk()==='('){p++;const v=add();if(pk()!==')')throw 0;p++;return v}return num()}
+function pow(){const b=atom();if(pk()==='^'){p++;return Math.pow(b,pow())}return b}
+function mul(){let v=pow();while(pk()==='*'||pk()==='/'){const o=t[p++],r=pow();v=o==='*'?v*r:v/r}return v}
+function add(){let v=mul();while(pk()==='+'||pk()==='-'){const o=t[p++],r=mul();v=o==='+'?v+r:v-r}return v}
