@@ -10,3 +10,7 @@ const LV=[
 const sWin=()=>{tone(523,0,.15,'sine',.2);tone(659,.12,.15,'sine',.2);tone(784,.24,.15,'sine',.2);tone(1047,.36,.4,'sine',.2)};
 const gU=u=>(u.g=u.g||{xp:0,st:{}});
 const hp=n=>[0,1,2].map(k=>`<span class="hp ${k<n?'':'off'}">${ic('heart')}</span>`).join('');
+const stars=n=>[0,1,2].map(k=>`<span class="stx ${k<n?'on':''}">${ic('star')}</span>`).join('');
+function pGame(u){const g=gU(u),done=LV.every((_,i)=>g.st[i]);
+return `<h1>Udhëtimi i matematikanëve</h1><div class="card row"><div><b>Niveli ${Math.floor(g.xp/100)+1}</b><div class="mut">${g.xp} XP</div></div><div class="sc">${Object.values(g.st).reduce((a,b)=>a+b,0)} yje</div></div><div class="prog"><i style="width:${g.xp%100}%"></i></div>`+
+[...LV,{n:'Shefi i fundit',s:'Pyetje nga të gjithë matematikanët'}].map((l,i)=>{const open=i===0||(i===LV.length?done:g.st[i-1]);
