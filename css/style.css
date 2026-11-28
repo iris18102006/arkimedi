@@ -31,3 +31,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 fieldset.qb{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 14px}legend{font-weight:800;padding:0 8px}
 .oprow{display:flex;align-items:center;gap:10px;margin-bottom:8px}.oprow input[type=radio]{accent-color:var(--acc);width:22px;height:22px;flex:none}.oprow .oo{margin:0}
 .prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font:600 1.45rem/1.25 Fraunces,Georgia,serif;margin:8px 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:transform .1s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}.opt:active:not(:disabled){transform:scale(.985)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:var(--onok)}.opt.bad{background:var(--no);border-color:var(--no);color:var(--onno);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{border-left:6px solid var(--acc);background:var(--card);border-radius:10px;padding:10px 14px;margin:6px 0 12px}
+.score{font:800 3.6rem/1 Fraunces,Georgia,serif;color:var(--tx)}
