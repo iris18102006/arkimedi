@@ -71,3 +71,13 @@
         : rg ? 'Diçka shkoi keq. Provo sërish.' : 'Emri ose fjalëkalimi nuk është i saktë.';
       busy = false; return;
     }
+    busy = false; render();
+  };
+
+  window.HOOK = async function (t, o) {
+    if (!db) return;
+    const { doc, setDoc, updateDoc, deleteDoc, addDoc, collection, getDocs, query, where } = M;
+    try {
+      if (t === 'quiz') await setDoc(doc(db, 'classes', o.code, 'quizzes', o.id), o);
+      else if (t === 'result') await addDoc(collection(db, 'classes', o.c, 'results'), o);
+      else if (t === 'user') await updateDoc(doc(db, 'users', o.id), { g: o.g });
