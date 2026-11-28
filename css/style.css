@@ -11,3 +11,10 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .brand{display:flex;align-items:center;gap:10px;font:800 1.2rem Fraunces,Georgia,serif}.logo{width:30px;height:30px}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1}
 .ic{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;font:inherit;font-weight:800;padding:10px;border:0;background:none;color:var(--ink);cursor:pointer;transition:background .15s}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+label{display:block;font-weight:700;margin-bottom:12px}
+input:not([type=radio]),textarea{display:block;width:100%;font:inherit;margin-top:4px;padding:11px 12px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
