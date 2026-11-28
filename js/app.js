@@ -30,3 +30,10 @@ else if(a==='auth'){const fn=$('#fn').value.trim(),ln=$('#ln').value.trim(),pw=$
  if(!fn||!ln||pw.length<4){m.textContent='Plotëso emrin, mbiemrin dhe një fjalëkalim me të paktën 4 karaktere.';return}
  const h=await H(pw);let x=D.users.find(y=>y.role===S.role&&k(y.fn)===k(fn)&&k(y.ln)===k(ln));
  if(S.mode==='in'){if(!x||x.h!==h){m.textContent='Emri ose fjalëkalimi nuk është i saktë.';return}}
+ else{if(x){m.textContent='Ky emër ekziston tashmë. Hyr në llogarinë tënde.';return}
+  let code;if(S.role==='s'){code=$('#cc').value.trim().toUpperCase();if(!D.users.some(y=>y.role==='t'&&y.code===code)){m.textContent='Ky kod klase nuk ekziston në këtë pajisje.';return}}
+  else do{code=Array.from({length:6},()=>CH[Math.floor(Math.random()*CH.length)]).join('')}while(D.users.some(y=>y.code===code));
+  x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),role:S.role,fn,ln,h,code};D.users.push(x)}
+ D.me=x.id;save();S.p=x.role==='t'?'th':'sh';render()}
+});
+render();
