@@ -24,3 +24,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn.sec{background:none;color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .lnk{font:inherit;font-weight:700;color:var(--tx);background:none;border:0;padding:8px 0;cursor:pointer}
 .msg{color:var(--no);font-weight:700;min-height:1.4em;margin:0 0 8px}
+.note{color:var(--mute);font-size:.9rem}.mut{color:var(--mute);margin:4px 0}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px}.big{font-size:2.4rem;font-weight:800;letter-spacing:.14em;color:var(--tx)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.row>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+.row b{font-size:1.05rem}.sc{font-weight:800;color:var(--tx)}
+fieldset.qb{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 14px}legend{font-weight:800;padding:0 8px}
+.oprow{display:flex;align-items:center;gap:10px;margin-bottom:8px}.oprow input[type=radio]{accent-color:var(--acc);width:22px;height:22px;flex:none}.oprow .oo{margin:0}
+.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
