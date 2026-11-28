@@ -22,3 +22,7 @@ return `<div class="row"><div class="hpbar" aria-label="Jetë: ${G.h}">${hp(G.h)
 function gAns(k){if(G.d)return;G.d=1;const q=G.t[G.k],ok=k===0;
 if(ok){G.c++;G.x+=10+(G.c>=3?5:0);sOk()}else{G.h--;G.c=0;sNo()}
 document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===0)x.classList.add('good');else if(+x.dataset.v===k)x.classList.add('bad')});
+$('.hpbar').innerHTML=hp(G.h);$('.combo').textContent=G.c>=2?'Kombo x'+G.c:'';
+const last=G.k+1>=G.t.length||G.h<=0;
+$('#fb').innerHTML=`<div class="fb"><b>${ok?'Saktë!':'Jo ende. Përgjigja e saktë: '+esc(q.o[0])}</b><br>${esc(q.e)}</div><button class="btn" data-a="gnext">${last?'Vazhdo':'Pyetja tjetër'}</button>`}
+function gNext(){const u=me(),g=gU(u);if(G.h>0&&G.k+1<G.t.length){G.k++;G.d=0;render();return}
