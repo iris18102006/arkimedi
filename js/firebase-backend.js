@@ -50,3 +50,13 @@
     try {
       if (!rg) {
         const c = await M.signInWithEmailAndPassword(A, mail(role, fn, ln), pw);
+        await enter(c.user.uid);
+      } else {
+        let code;
+        if (role === 's') {
+          code = $('#cc').value.trim().toUpperCase();
+          if (!(await getDoc(doc(db, 'classes', code))).exists()) { m.textContent = 'Ky kod klase nuk ekziston.'; busy = false; return; }
+        }
+        const c = await M.createUserWithEmailAndPassword(A, mail(role, fn, ln), pw), uid = c.user.uid;
+        if (role === 't') code = Array.from({ length: 6 }, () => CH[Math.floor(Math.random() * CH.length)]).join('');
+        await setDoc(doc(db, 'users', uid), { role, fn, ln, code, g: { xp: 0, st: {} } });
