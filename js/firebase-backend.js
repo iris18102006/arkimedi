@@ -18,3 +18,14 @@
     D.me = uid; D.users = [{ id: uid, ...p }]; D.quizzes = []; D.results = [];
     const base = ['classes', p.code];
     (await getDocs(collection(db, ...base, 'quizzes'))).forEach(d => D.quizzes.push(d.data()));
+    const rc = collection(db, ...base, 'results');
+    const rq = p.role === 't' ? rc : query(rc, where('u', '==', uid));
+    (await getDocs(rq)).forEach(d => D.results.push(d.data()));
+    if (p.role === 't') {
+      const sq = query(collection(db, 'users'), where('code', '==', p.code), where('role', '==', 's'));
+      (await getDocs(sq)).forEach(d => D.users.push({ id: d.id, ...d.data() }));
+    }
+    S.p = p.role === 't' ? 'th' : 'sh';
+    return true;
+  }
+
