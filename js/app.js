@@ -4,3 +4,10 @@ function start(id){const qs=id==='b'?BQ:(D.quizzes.find(q=>q.id===id)||{}).qs;if
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,u=me();
 if(a==='gstart')gLevel(+v);
 else if(a==='gans')gAns(+v);
+else if(a==='gnext')gNext();
+else if(a==='ck')calcKey(v);
+else if(a==='auth'&&window.API_REMOTE)remoteAuth();
+else if(a==='theme'){D.th=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=D.th;save();render()}
+else if(a==='out'){D.me=null;save();window.HOOK&&HOOK('logout');S={p:'auth',role:'s',mode:'in'};render()}
+else if(a==='role'){S.role=v;render()}
+else if(a==='mode'){S.mode=S.mode==='in'?'up':'in';render()}
