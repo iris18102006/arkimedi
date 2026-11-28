@@ -1,14 +1,10 @@
-// Ngjit këtu konfigurimin nga Firebase (Project settings > Your apps > Web app).
-// Lëre null për modalitetin lokal (pa Firebase, të dhënat ruhen vetëm në shfletues).
-window.FIREBASE_CONFIG = null;
-/* Shembull:
 window.FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "emri-yt.firebaseapp.com",
-  projectId: "emri-yt",
-  storageBucket: "emri-yt.appspot.com",
-  messagingSenderId: "...",
-  appId: "..."
+  apiKey: "AIzaSyCwtIxNKKFdiVnp3DCOXjO6BCyQ3fEbwXE",
+  authDomain: "arkimedi-1.firebaseapp.com",
+  projectId: "arkimedi-1",
+  storageBucket: "arkimedi-1.firebasestorage.app",
+  messagingSenderId: "364829668319",
+  appId: "1:364829668319:web:55b1d513f9bab60c058a6a"
 };
-*/
+
 window.API_REMOTE = !!window.FIREBASE_CONFIG;
