@@ -7,3 +7,7 @@ function atom(){if(pk()==='-'){p++;return -atom()}if(pk()==='√'){p++;return Ma
 function pow(){const b=atom();if(pk()==='^'){p++;return Math.pow(b,pow())}return b}
 function mul(){let v=pow();while(pk()==='*'||pk()==='/'){const o=t[p++],r=pow();v=o==='*'?v*r:v/r}return v}
 function add(){let v=mul();while(pk()==='+'||pk()==='-'){const o=t[p++],r=mul();v=o==='+'?v+r:v-r}return v}
+try{const v=add();return p===t.length&&isFinite(v)?+v.toPrecision(12):null}catch(e){return null}}
+function calcKey(k){if(k==='C'){CE='';$('#cr').textContent='0'}else if(k==='⌫')CE=CE.slice(0,-1);
+else if(k==='='){const v=ev(CE);$('#cr').textContent=v===null?'Gabim':String(v).replace('.',',');return}else CE+=k;
+$('#cx').innerHTML=CE?esc(CE):'&nbsp;'}
