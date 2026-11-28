@@ -81,3 +81,14 @@
       if (t === 'quiz') await setDoc(doc(db, 'classes', o.code, 'quizzes', o.id), o);
       else if (t === 'result') await addDoc(collection(db, 'classes', o.c, 'results'), o);
       else if (t === 'user') await updateDoc(doc(db, 'users', o.id), { g: o.g });
+      else if (t === 'delquiz') {
+        const code = me().code;
+        await deleteDoc(doc(db, 'classes', code, 'quizzes', o));
+        const rs = await getDocs(query(collection(db, 'classes', code, 'results'), where('q', '==', o)));
+        rs.forEach(d => deleteDoc(d.ref));
+      } else if (t === 'logout') await M.signOut(A);
+    } catch (e) { console.error(e); }
+  };
+
+  window.addEventListener('load', () => init().catch(e => console.error(e)));
+})();
