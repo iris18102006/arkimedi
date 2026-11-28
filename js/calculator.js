@@ -1,3 +1,6 @@
 let CE='';
 function pCalc(){const k=['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0',',','^','+','√('];
 return `<h1>Llogaritësi</h1><div class="card disp"><small id="cx">${CE?esc(CE):'&nbsp;'}</small><output id="cr">0</output></div><div class="keys">${k.map(x=>`<button data-a="ck" data-v="${x}" class="${'÷×−+^'.includes(x)?'op':''}">${x}</button>`).join('')}<button data-a="ck" data-v="=" class="op wide">=</button></div>`}
+function ev(s){const t=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');let p=0;const pk=()=>t[p];
+function num(){const m=/^\d*\.?\d+/.exec(t.slice(p));if(!m)throw 0;p+=m[0].length;return +m[0]}
+function atom(){if(pk()==='-'){p++;return -atom()}if(pk()==='√'){p++;return Math.sqrt(atom())}if(pk()==='('){p++;const v=add();if(pk()!==')')throw 0;p++;return v}return num()}
