@@ -24,3 +24,9 @@ else if(a==='saveq'){const t=$('#qt0').value.trim(),qs=[...document.querySelecto
 else if(a==='ans'){if(Z.d)return;Z.d=1;const q=Z.t[Z.i],k=+v,ok=k===q.a;
  if(ok){Z.s++;sOk()}else{Z.w.push(q.i);sNo()}
  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===q.a)x.classList.add('good');else if(+x.dataset.v===k)x.classList.add('bad')});
+ $('#fb').innerHTML=`<div class="fb"><b>${ok?'Saktë!':'Jo ende. Përgjigja e saktë: '+esc(q.o[q.a])}</b>${q.e?'<br>'+esc(q.e):''}</div><button class="btn" data-a="next">${Z.i+1<Z.t.length?'Vazhdo':'Shiko rezultatin'}</button>`}
+else if(a==='next'){if(Z.i+1<Z.t.length){Z.i++;Z.d=0}else{const rr={q:Z.id,c:u.code,u:u.id,n:u.fn+' '+u.ln,s:Z.s,t:Z.t.length,w:Z.w};D.results.push(rr);save();window.HOOK&&HOOK('result',rr);S.p='end'}render()}
+else if(a==='auth'){const fn=$('#fn').value.trim(),ln=$('#ln').value.trim(),pw=$('#pw').value,m=$('#msg'),k=x=>x.toLowerCase();
+ if(!fn||!ln||pw.length<4){m.textContent='Plotëso emrin, mbiemrin dhe një fjalëkalim me të paktën 4 karaktere.';return}
+ const h=await H(pw);let x=D.users.find(y=>y.role===S.role&&k(y.fn)===k(fn)&&k(y.ln)===k(ln));
+ if(S.mode==='in'){if(!x||x.h!==h){m.textContent='Emri ose fjalëkalimi nuk është i saktë.';return}}
